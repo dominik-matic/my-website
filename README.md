@@ -4,17 +4,7 @@ This repo contains all of the code used to set up my website.
 
 ## Infrastructure
 
-To host my website, I use infrastructure provided by Amazon Web Services. I provision this infrastructure using terraform, a really cool IaC tool. All terraform files are located in the `terraform` folder.
-
-For terraform to work with AWS, you need to have an AWS account, as well as have `aws-cli` installed and configured (just by running `aws configure` and giving it relevant data).
-
-The `terraform` folder contains three terraform configuration files (`.tf`); they do not need to be separate, but it's easier to work with them if they are. The `.tf` files are written in a declarative manner, meaning they describe a state which terraform needs to figure out a way to reach. Terraform works with many different cloud services, AWS just being one of them, so it's important to tell terraform which service I want to use. This is done in the `provider.tf` file, where I specify I want to provision infrastructure from AWS, and I also tell it I want to provision from a specific AWS region (for me that's eu-central-1).
-
-`network.tf` contains the desired configuration of the VPC and the subnet where the web server will reside, but it also contains a security group that will apply to the server. A security group is just a set of allowed inbound and outbound network rules for members of that group. In this particular case, I allowed only inbound HTTP, HTTPS, SSH and ICMP requests, and of course allowed all outbound traffic.
-
-`instances.tf` contains a couple of interesting things. Most notably, it defines an actual EC2 instance that will act as my web server. It also contains an AWS key pair and an Elastic IP that I associate with the instance. An AWS key pair allows me to ssh into the instance with my desired key; I generated this key using ssh-keygen and then provided the public key to AWS by creating this resource (NEVER let anyone know your private key, meaning don't accidentally have it in your public repo). Lastly, an Elastic IP is a static IPv4 address bound to your account until you release it. **Important:** ~~if you have an Elastic IP that is **NOT** bound to a running instance, you will be paying an extra fee to Amazon~~ Elastic IPs cost money now by default.
-
-Positioning in the `terraform` folder and running `terraform apply` will provision these resources from AWS. You can also run `terraform plan` to see the changes that would occur were you to `terraform apply` them.
+The server this website runs on is provisioned with Terraform, which now lives in its own repo: [cloud-infra](https://github.com/dominik-matic/cloud-infra) (`aws/`). That repo owns the instance, network, security group and Elastic IP; this repo only configures and deploys onto it.
 
 ## Configuration
 
