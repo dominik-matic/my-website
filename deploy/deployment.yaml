@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: website
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: website
+  template:
+    metadata:
+      labels:
+        app: website
+    spec:
+      initContainers:
+        - name: heimdallr
+          image: ghcr.io/dominik-matic/heimdallr:sha-HEIMDALLR
+          restartPolicy: Always
+          ports:
+            - name: grpc
+              containerPort: 50051
+            - name: ops
+              containerPort: 9090
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: ops
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+          volumeMounts:
+            - name: heimdallr-policy
+              mountPath: /etc/heimdallr
+              readOnly: true
+      containers:
+        - name: website
+          image: ghcr.io/dominik-matic/my-website:sha-WEBSITE
+          env:
+            - name: HEIMDALLR_ADDR
+              value: localhost:50051
+          ports:
+            - name: http
+              containerPort: 3080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          resources:
+            requests:
+              cpu: 20m
+              memory: 64Mi
+      volumes:
+        - name: heimdallr-policy
+          configMap:
+            name: heimdallr-policy

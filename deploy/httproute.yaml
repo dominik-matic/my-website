@@ -1,0 +1,19 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: website
+spec:
+  parentRefs:
+    - name: main
+      namespace: traefik
+      sectionName: https-apex
+    - name: main
+      namespace: traefik
+      sectionName: https-www
+  hostnames:
+    - dominikmatic.com
+    - www.dominikmatic.com
+  rules:
+    - backendRefs:
+        - name: website
+          port: 3080
