@@ -14,7 +14,7 @@ spec:
     spec:
       initContainers:
         - name: heimdallr
-          image: ghcr.io/dominik-matic/heimdallr:sha-HEIMDALLR
+          image: ghcr.io/dominik-matic/heimdallr:sha-bd20325
           restartPolicy: Always
           ports:
             - name: grpc
@@ -35,7 +35,7 @@ spec:
               readOnly: true
       containers:
         - name: website
-          image: ghcr.io/dominik-matic/my-website:sha-WEBSITE
+          image: ghcr.io/dominik-matic/my-website:sha-e7bd5f7
           env:
             - name: HEIMDALLR_ADDR
               value: localhost:50051
