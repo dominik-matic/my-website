@@ -8,7 +8,7 @@ The website runs on my k3s cluster ([homelab](https://github.com/dominik-matic/h
 
 ## CI/CD
 
-Every push that changes `app/` builds a multi-arch (amd64/arm64) image and pushes it to `ghcr.io/dominik-matic/my-website`, tagged `sha-<commit>` and `latest`. To deploy a new version, update the image tag in `deploy/deployment.yaml`.
+Every push that changes `app/` builds a multi-arch (amd64/arm64) image and pushes it to `ghcr.io/dominik-matic/my-website`, tagged `sha-<commit>`, `main-<sha>-<timestamp>` and `latest`. Flux image automation picks up each new `main-…` tag and commits it to `deploy/deployment.yaml`.
 
 ## The website
 
