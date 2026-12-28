@@ -35,7 +35,7 @@ spec:
               readOnly: true
       containers:
         - name: website
-          image: ghcr.io/dominik-matic/my-website:sha-e7bd5f7 # {"$imagepolicy": "flux-system:my-website"}
+          image: ghcr.io/dominik-matic/my-website:main-fbbcf70-20261228142644 # {"$imagepolicy": "flux-system:my-website"}
           env:
             - name: HEIMDALLR_ADDR
               value: localhost:50051
